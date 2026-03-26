@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact – Karmona AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #060b14;
+      --surface:   #0d1625;
+      --surface2:  #111c30;
+      --border:    rgba(255,255,255,0.07);
+      --blue:      #2563eb;
+      --blue-lt:   #3b82f6;
+      --cyan:      #06b6d4;
+      --text:      #e2e8f0;
+      --muted:     #64748b;
+      --white:     #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px;
+      height: 60px;
+      background: rgba(6,11,20,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 8px;
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 17px;
+      color: var(--white); text-decoration: none; letter-spacing: .5px;
+    }
+    .nav-logo span { color: var(--blue-lt); }
+
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 14px;
+      transition: color .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--white); }
+    .nav-links a.active { font-weight: 500; }
+
+    .btn-get-started {
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: var(--white); border: none; border-radius: 8px;
+      padding: 8px 20px; font-size: 14px; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+      transition: opacity .2s, transform .15s;
+    }
+    .btn-get-started:hover { opacity: .9; transform: translateY(-1px); }
+
+    /* ── MAIN ── */
+    main {
+      flex: 1;
+      padding: 64px 48px;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 36px;
+    }
+
+    /* ── INFO CARD ── */
+    .info-card h2 {
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: 26px;
+      color: var(--white); margin-bottom: 32px;
+    }
+
+    .info-item {
+      display: flex; gap: 16px; align-items: flex-start;
+      margin-bottom: 28px;
+    }
+    .icon-wrap {
+      width: 42px; height: 42px; flex-shrink: 0;
+      border-radius: 10px;
+      background: rgba(37,99,235,0.18);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .icon-wrap svg { width: 20px; height: 20px; color: var(--blue-lt); }
+
+    .info-label {
+      font-family: 'Syne', sans-serif; font-weight: 600; font-size: 14px;
+      color: var(--white); margin-bottom: 4px;
+    }
+    .info-value {
+      color: var(--muted); font-size: 14px; line-height: 1.7;
+    }
+    .info-value a {
+      color: var(--blue-lt); text-decoration: none;
+    }
+    .info-value a:hover { text-decoration: underline; }
+
+    /* ── FORM CARD ── */
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block; font-size: 13px; font-weight: 500;
+      color: var(--text); margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 14px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif; font-size: 14px;
+      outline: none;
+      transition: border-color .2s;
+      resize: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--muted); }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue-lt);
+    }
+    .form-group textarea { height: 120px; }
+
+    .btn-send {
+      width: 100%;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: var(--white); border: none; border-radius: 8px;
+      padding: 13px;
+      font-family: 'Syne', sans-serif; font-weight: 600; font-size: 15px;
+      cursor: pointer; letter-spacing: .3px;
+      transition: opacity .2s, transform .15s;
+      margin-top: 4px;
+    }
+    .btn-send:hover { opacity: .9; transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 56px 48px 28px;
+    }
+
+    .footer-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-brand-name {
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px;
+      color: var(--blue-lt); margin-bottom: 12px;
+    }
+    .footer-tagline { color: var(--muted); font-size: 13px; max-width: 300px; line-height: 1.7; }
+
+    .footer-col-title {
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px;
+      color: var(--white); text-transform: uppercase; letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      color: var(--muted); text-decoration: none; font-size: 14px;
+      transition: color .2s;
+    }
+    .footer-col ul li a:hover { color: var(--white); }
+
+    .footer-bottom {
+      max-width: 1200px; margin: 0 auto;
+      padding-top: 24px;
+      text-align: center;
+      color: var(--muted); font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      main { padding: 40px 24px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      footer { padding: 40px 24px 24px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .nav-links { display: none; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <span>KARMONA</span>&nbsp;AI
+  </a>
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">Marketplace</a>
+    <a href="#">Pricing</a>
+    <a href="#">About</a>
+    <a href="#" class="active">Contact</a>
+    <a href="#" class="btn-get-started">Get Started</a>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main>
+  <div class="contact-grid">
+
+    <!-- LEFT: Info -->
+    <div class="card info-card">
+      <h2>Contact Information</h2>
+
+      <!-- Email -->
+      <div class="info-item">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+        </div>
+        <div>
+          <div class="info-label">Email</div>
+          <div class="info-value">
+            <a href="mailto:karmona6ai@gmail.com">karmona6ai@gmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- LinkedIn -->
+      <div class="info-item">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+            <rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+        </div>
+        <div>
+          <div class="info-label">LinkedIn</div>
+          <div class="info-value">
+            <a href="https://www.linkedin.com/in/monika-kannojiya-7331443b9/" target="_blank" rel="noopener">
+              Monika Kannojiya
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phone -->
+      <div class="info-item">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.6 19a19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-2.92-8.22A2 2 0 0 1 4.68 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="info-label">Phone</div>
+          <div class="info-value">
+            <a href="tel:+918770746826">+91 8770746826</a><br/>
+            Mon–Fri, 9am–5pm PST
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Form -->
+    <div class="card">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" placeholder="John Doe"/>
+      </div>
+      <div class="form-group">
+        <label>Work Email</label>
+        <input type="email" placeholder="john@company.com"/>
+      </div>
+      <div class="form-group">
+        <label>Company (Optional)</label>
+        <input type="text" placeholder="Acme Inc"/>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="How can we help you?"></textarea>
+      </div>
+      <button class="btn-send">Send Message</button>
+    </div>
+
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">KARMONA AI</div>
+      <p class="footer-tagline">The premier AI Agent Marketplace. Automate your business processes with intelligent, domain-specific AI workers.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Platform</div>
+      <ul>
+        <li><a href="#">Agents</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">About Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Legal</div>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Karmona AI. All rights reserved.</div>
+</footer>
+
+</body>
+</html>

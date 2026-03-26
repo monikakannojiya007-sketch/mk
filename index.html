@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KARMONA AI – Automate Your Business</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      background-color: #050d1a;
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Background Effects ── */
+    .bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .bg::before, .bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.18;
+    }
+    .bg::before {
+      width: 900px; height: 500px;
+      background: radial-gradient(ellipse, #0057ff 0%, transparent 70%);
+      top: -100px; left: -200px;
+      animation: drift1 12s ease-in-out infinite alternate;
+    }
+    .bg::after {
+      width: 700px; height: 400px;
+      background: radial-gradient(ellipse, #00c6ff 0%, transparent 70%);
+      top: 0; right: -150px;
+      animation: drift2 14s ease-in-out infinite alternate;
+    }
+    @keyframes drift1 { to { transform: translate(60px, 40px); } }
+    @keyframes drift2 { to { transform: translate(-60px, 30px); } }
+
+    .grid-lines {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(0,100,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,100,255,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 28px; height: 28px;
+      background: linear-gradient(135deg, #0057ff, #00c6ff);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+    }
+    .logo span {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #fff;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .footer-logo-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: #3b82f6;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+    }
+    .logo img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      filter: brightness(1.1);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+      margin-left: 80px;
+    }
+    .nav-links a {
+      color: #cdd6f4;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: #fff; }
+    .nav-links a.active { font-weight: 600; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0057ff, #00aaff);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: opacity .2s, transform .15s;
+      font-family: inherit;
+    }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 80px 24px 120px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 0.82rem;
+      color: #7eb8ff;
+      margin-bottom: 32px;
+      backdrop-filter: blur(6px);
+    }
+    .badge-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #3b82f6;
+      box-shadow: 0 0 6px #3b82f6;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    h1 .gradient-text {
+      display: block;
+      background: linear-gradient(90deg, #3b82f6 0%, #06b6d4 50%, #3b82f6 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 4s linear infinite;
+    }
+    @keyframes shimmer { to { background-position: 200% center; } }
+
+    .subtitle {
+      margin-top: 24px;
+      font-size: 1.05rem;
+      color: #8b9ab8;
+      line-height: 1.7;
+      max-width: 540px;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 16px;
+      margin-top: 44px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-demo {
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #fff;
+      border: none;
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex; align-items: center; gap: 8px;
+      transition: transform .15s, box-shadow .15s;
+      box-shadow: 0 4px 24px rgba(37,99,235,0.4);
+      font-family: inherit;
+    }
+    .btn-demo:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(37,99,235,0.55); }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background .2s, border-color .2s;
+      backdrop-filter: blur(4px);
+      font-family: inherit;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.35); }
+
+    /* ── TRUSTED BAR ── */
+    .trusted-bar {
+      background-color: #0d1117;
+      padding: 28px 20px 32px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      position: relative;
+      z-index: 5;
+    }
+    .trusted-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: #6b7280;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .trusted-logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 56px;
+      flex-wrap: wrap;
+    }
+    .trusted-logos span {
+      font-size: 17px;
+      font-weight: 500;
+      color: #9ca3af;
+      letter-spacing: 0.01em;
+    }
+
+    /* ── WHY HIRE SECTION ── */
+    .why-section {
+      background-color: #111827;
+      padding: 80px 20px 90px;
+      text-align: center;
+      position: relative;
+      z-index: 5;
+    }
+    .why-section h2 {
+      font-size: 38px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 18px;
+      line-height: 1.2;
+    }
+    .why-section > p {
+      font-size: 15px;
+      color: #9ca3af;
+      max-width: 480px;
+      margin: 0 auto 56px;
+      line-height: 1.6;
+    }
+    .cards-grid {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .card {
+      background-color: #1a2235;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px;
+      padding: 36px 32px 40px;
+      width: 320px;
+      text-align: left;
+    }
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background-color: #1e3a8a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+    .card-icon svg { width: 22px; height: 22px; }
+    .card h3 { font-size: 17px; font-weight: 700; color: #ffffff; margin-bottom: 12px; }
+    .card p { font-size: 14px; color: #9ca3af; line-height: 1.6; margin: 0; }
+
+    /* ── AGENTS SECTION ── */
+    .agents-section {
+      background-color: #0b0f1a;
+      padding: 60px 60px 80px;
+      position: relative;
+      z-index: 5;
+    }
+    .agents-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 36px;
+    }
+    .agents-header-left h2 { font-size: 32px; font-weight: 800; color: #ffffff; margin-bottom: 6px; }
+    .agents-header-left p { font-size: 14px; color: #6b7280; }
+    .view-all { font-size: 14px; color: #3b82f6; text-decoration: none; white-space: nowrap; margin-top: 6px; }
+    .view-all:hover { text-decoration: underline; }
+
+    .cards-row {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+    .agent-card {
+      background-color: #131929;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 28px 26px 28px;
+      width: 340px;
+      flex-shrink: 0;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+    .card-icon-wrap {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      background-color: #1e3a8a;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card-icon-wrap svg { width: 20px; height: 20px; }
+    .agent-badge {
+      background-color: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 3px 12px;
+      font-size: 11px;
+      color: #9ca3af;
+      font-weight: 500;
+    }
+    .agent-card h3 { font-size: 17px; font-weight: 700; color: #ffffff; margin-bottom: 8px; }
+    .agent-card .desc { font-size: 13px; color: #6b7280; line-height: 1.6; margin-bottom: 22px; }
+    .price { margin-bottom: 20px; }
+    .price .amount { font-size: 28px; font-weight: 800; color: #3b82f6; }
+    .price .per { font-size: 13px; color: #6b7280; font-weight: 400; }
+    .card-actions { display: flex; gap: 10px; }
+    .btn-card-demo {
+      flex: 1; padding: 10px 0;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 8px;
+      color: #ffffff; font-size: 14px; font-weight: 500;
+      cursor: pointer; font-family: inherit;
+    }
+    .btn-card-demo:hover { background: rgba(255,255,255,0.05); }
+    .btn-card-hire {
+      flex: 1; padding: 10px 0;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      border: none; border-radius: 8px;
+      color: #ffffff; font-size: 14px; font-weight: 600;
+      cursor: pointer; font-family: inherit;
+    }
+    .btn-card-hire:hover { opacity: 0.9; }
+
+    /* ── HOW IT WORKS ── */
+    .how-section {
+      background-color: #0d1117;
+      padding: 80px 40px 90px;
+      text-align: center;
+      position: relative;
+      z-index: 5;
+    }
+    .how-section h2 { font-size: 36px; font-weight: 800; color: #ffffff; margin-bottom: 60px; }
+    .steps-row {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 0;
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .step {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 36px;
+      left: calc(50% + 36px);
+      width: calc(100% - 72px);
+      height: 1px;
+      background: linear-gradient(90deg, #1e3a8a 0%, #1d4ed8 50%, #1e3a8a 100%);
+    }
+    .step-circle {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      border: 2px solid #1d4ed8;
+      background-color: #131929;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 700; color: #ffffff;
+      margin-bottom: 24px;
+      position: relative; z-index: 1;
+    }
+    .step h4 { font-size: 16px; font-weight: 700; color: #ffffff; margin-bottom: 10px; }
+    .step p { font-size: 13px; color: #6b7280; line-height: 1.6; max-width: 200px; margin: 0 auto; }
+
+    /* ── CTA SECTION ── */
+    .cta-section {
+      background: linear-gradient(135deg, #1a237e 0%, #283593 40%, #1a237e 70%, #1e2d6e 100%);
+      padding: 80px 40px 90px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      z-index: 5;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+    .cta-section h2 { font-size: 38px; font-weight: 800; color: #ffffff; margin-bottom: 14px; position: relative; z-index: 1; }
+    .cta-section p { font-size: 15px; color: rgba(255,255,255,0.72); margin-bottom: 38px; position: relative; z-index: 1; }
+    .btn-explore {
+      display: inline-block;
+      padding: 14px 32px;
+      background-color: #ffffff;
+      color: #1a237e;
+      font-size: 15px; font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      border: none; cursor: pointer;
+      font-family: inherit;
+      position: relative; z-index: 1;
+      transition: background 0.2s;
+    }
+    .btn-explore:hover { background-color: #f0f4ff; }
+
+    /* ── DIVIDER BAND ── */
+    .divider-band {
+      background-color: #0d1117;
+      height: 32px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      position: relative; z-index: 5;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background-color: #0b0e18;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 52px 100px 0;
+      position: relative; z-index: 5;
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 48px;
+      gap: 40px;
+    }
+    .footer-brand { max-width: 280px; }
+    .footer-brand .footer-logo-UNUSED {
+      height: 32px;
+      width: auto;
+      object-fit: contain;
+      filter: brightness(1.1);
+      margin-bottom: 14px;
+      display: block;
+    }
+    .footer-brand p { font-size: 13px; color: #4b5563; line-height: 1.65; }
+    .footer-links { display: flex; gap: 80px; }
+    .link-col h4 { font-size: 14px; font-weight: 600; color: #ffffff; margin-bottom: 16px; }
+    .link-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .link-col ul li a { font-size: 13px; color: #6b7280; text-decoration: none; transition: color 0.2s; }
+    .link-col ul li a:hover { color: #ffffff; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding: 20px 0; text-align: center; }
+    .footer-bottom p { font-size: 13px; color: #4b5563; }
+  </style>
+</head>
+<body>
+
+  <div class="bg"></div>
+  <div class="grid-lines"></div>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <a href="#" class="logo">
+      <div class="logo-icon">&#10022;</div>
+      <span>KARMONA AI</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#">Marketplace</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <button class="btn-primary">Get Started</button>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="badge">
+      <span class="badge-dot"></span>
+      Next-Gen Autonomous Workers
+    </div>
+    <h1>
+      Hire AI Agents to
+      <span class="gradient-text">Automate Your Business</span>
+    </h1>
+    <p class="subtitle">
+      Sales, Support, Marketing, and Operations — executed flawlessly 24/7
+      by intelligent AI agents trained on your data.
+    </p>
+    <div class="cta-group">
+      <button class="btn-demo">Try AI Demo &nbsp;→</button>
+      <button class="btn-outline">View Pricing</button>
+    </div>
+  </section>
+
+  <!-- ── TRUSTED BAR ── -->
+  <section class="trusted-bar">
+    <div class="trusted-label">Trusted by innovative teams worldwide</div>
+    <div class="trusted-logos">
+      <span>AcmeCorp</span>
+      <span>Globex</span>
+      <span>Soylent</span>
+      <span>Initech</span>
+      <span>Umbrella</span>
+    </div>
+  </section>
+
+  <!-- ── WHY HIRE ── -->
+  <section class="why-section">
+    <h2>Why hire from KARMONA?</h2>
+    <p>Our agents aren't just chatbots; they are fully autonomous workers capable of complex reasoning and action execution.</p>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M13 2L4.5 13.5H11L10 22L20.5 10.5H14L13 2Z" fill="#60a5fa" stroke="#60a5fa" stroke-width="1.2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Instant Deployment</h3>
+        <p>Train on your docs in minutes. Deploy immediately.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L4 6V12C4 16.418 7.582 20.382 12 22C16.418 20.382 20 16.418 20 12V6L12 2Z" fill="#60a5fa" stroke="#60a5fa" stroke-width="1.2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Enterprise Grade Security</h3>
+        <p>SOC2 compliant, end-to-end encryption for your data.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="16 7 22 7 22 13" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Infinite Scalability</h3>
+        <p>Scale from 1 to 10,000 interactions without breaking a sweat.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TOP PERFORMING AGENTS ── -->
+  <section class="agents-section">
+    <div class="agents-header">
+      <div class="agents-header-left">
+        <h2>Top Performing Agents</h2>
+        <p>Discover the AI workers transforming businesses.</p>
+      </div>
+      <a href="#" class="view-all">View All Agents →</a>
+    </div>
+    <div class="cards-row">
+      <div class="agent-card">
+        <div class="card-top">
+          <div class="card-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="7" width="20" height="14" rx="3" stroke="#60a5fa" stroke-width="1.8"/>
+              <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="2" y1="12" x2="22" y2="12" stroke="#60a5fa" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <span class="agent-badge">Sales</span>
+        </div>
+        <h3>Sales AI Agent</h3>
+        <p class="desc">Automates lead generation, personalized follow-ups, and deal closing.</p>
+        <div class="price"><span class="amount">$299</span><span class="per">/mo</span></div>
+        <div class="card-actions">
+          <button class="btn-card-demo">Demo</button>
+          <button class="btn-card-hire">Hire →</button>
+        </div>
+      </div>
+      <div class="agent-card">
+        <div class="card-top">
+          <div class="card-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="7" width="20" height="14" rx="3" stroke="#60a5fa" stroke-width="1.8"/>
+              <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="2" y1="12" x2="22" y2="12" stroke="#60a5fa" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <span class="agent-badge">Support</span>
+        </div>
+        <h3>Customer Support AI</h3>
+        <p class="desc">24/7 intelligent customer support, ticket resolution, and FAQ handling.</p>
+        <div class="price"><span class="amount">$199</span><span class="per">/mo</span></div>
+        <div class="card-actions">
+          <button class="btn-card-demo">Demo</button>
+          <button class="btn-card-hire">Hire →</button>
+        </div>
+      </div>
+      <div class="agent-card">
+        <div class="card-top">
+          <div class="card-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="7" width="20" height="14" rx="3" stroke="#60a5fa" stroke-width="1.8"/>
+              <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="2" y1="12" x2="22" y2="12" stroke="#60a5fa" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <span class="agent-badge">Marketing</span>
+        </div>
+        <h3>Marketing AI</h3>
+        <p class="desc">Content creation, social media scheduling, and campaign management.</p>
+        <div class="price"><span class="amount">$249</span><span class="per">/mo</span></div>
+        <div class="card-actions">
+          <button class="btn-card-demo">Demo</button>
+          <button class="btn-card-hire">Hire →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOW IT WORKS ── -->
+  <section class="how-section">
+    <h2>How it works</h2>
+    <div class="steps-row">
+      <div class="step">
+        <div class="step-circle">01</div>
+        <h4>Chat with an Agent</h4>
+        <p>Test their capabilities live in our interactive demo playground.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">02</div>
+        <h4>Connect Your Data</h4>
+        <p>Securely link your CRM, docs, or knowledge base for training.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">03</div>
+        <h4>Deploy &amp; Relax</h4>
+        <p>Watch your new digital employee handle tasks autonomously.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ── -->
+  <section class="cta-section">
+    <h2>Ready to scale your team?</h2>
+    <p>Join thousands of companies automating their workflow with Karmona AI.</p>
+    <a href="#" class="btn-explore">Explore Marketplace →</a>
+  </section>
+
+  <div class="divider-band"></div>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo-text">KARMONA AI</div>
+        <p>The premier AI Agent Marketplace. Automate your business processes with intelligent, domain-specific AI workers.</p>
+      </div>
+      <div class="footer-links">
+        <div class="link-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="#">Agents</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">About Us</a></li>
+          </ul>
+        </div>
+        <div class="link-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Karmona AI. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

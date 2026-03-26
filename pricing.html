@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pricing – KARMONA AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #060a12;
+      color: #ffffff;
+      min-height: 100vh;
+    }
+
+    /* ══════════════════════════════
+       NAV
+    ══════════════════════════════ */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 8px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 26px; height: 26px;
+      background: linear-gradient(135deg, #0057ff, #00c6ff);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; color: #fff;
+    }
+    .nav-logo span {
+      font-size: 1rem; font-weight: 800;
+      color: #ffffff; letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: #9ca3af; text-decoration: none;
+      font-size: 0.93rem; font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-links a.active { color: #ffffff; font-weight: 700; }
+    .btn-get-started {
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      color: #fff; border: none;
+      padding: 11px 24px; border-radius: 999px;
+      font-weight: 600; font-size: 0.9rem;
+      cursor: pointer; font-family: inherit;
+      transition: opacity .2s;
+    }
+    .btn-get-started:hover { opacity: 0.88; }
+
+    /* ══════════════════════════════
+       HERO
+    ══════════════════════════════ */
+    .hero {
+      text-align: center;
+      padding: 56px 24px 48px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .hero h1 .white { color: #ffffff; }
+    .hero h1 .blue {
+      background: linear-gradient(90deg, #3b82f6, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 15px;
+      color: #6b7280;
+      margin-bottom: 32px;
+    }
+
+    /* ── Toggle ── */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+    .toggle-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #9ca3af;
+    }
+    .toggle-wrap {
+      position: relative;
+      width: 48px; height: 26px;
+      cursor: pointer;
+    }
+    .toggle-wrap input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .toggle-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      transition: background .3s;
+    }
+    .toggle-thumb {
+      position: absolute;
+      top: 3px; left: 3px;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform .3s;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+    .toggle-wrap input:not(:checked) ~ .toggle-thumb { transform: translateX(0); }
+    .toggle-wrap input:checked ~ .toggle-thumb { transform: translateX(22px); }
+    .save-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: #06b6d4;
+    }
+
+    /* ══════════════════════════════
+       PRICING CARDS
+    ══════════════════════════════ */
+    .cards-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 22px;
+      padding: 0 60px 100px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .pricing-card {
+      background: #0d1526;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 32px 30px 34px;
+      width: 340px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    /* Pro card — highlighted */
+    .pricing-card.pro {
+      border-color: rgba(37,99,235,0.5);
+      background: #0d1730;
+    }
+
+    /* Most Popular badge */
+    .most-popular {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 18px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .plan-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .plan-desc {
+      font-size: 13px;
+      color: #6b7280;
+      line-height: 1.6;
+      margin-bottom: 24px;
+      min-height: 38px;
+    }
+
+    .plan-price {
+      margin-bottom: 28px;
+    }
+    .plan-price .amount {
+      font-size: 40px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+    .plan-price .per {
+      font-size: 14px;
+      color: #6b7280;
+      font-weight: 400;
+    }
+    .plan-price .custom-label {
+      font-size: 36px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    /* Feature list */
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-bottom: 36px;
+    }
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      color: #d1d5db;
+    }
+    .feature-list li svg {
+      width: 18px; height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn-plan {
+      width: 100%;
+      padding: 13px 0;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: opacity .2s, background .2s;
+    }
+    .btn-outline-white {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #ffffff;
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,0.06); }
+
+    .btn-gradient {
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      border: none;
+      color: #ffffff;
+    }
+    .btn-gradient:hover { opacity: 0.9; }
+
+    .btn-outline-solid {
+      background: #ffffff;
+      border: none;
+      color: #0d1526;
+    }
+    .btn-outline-solid:hover { background: #e8f0fe; }
+
+    /* ══════════════════════════════
+       SPACER
+    ══════════════════════════════ */
+    .spacer { height: 80px; background: #060a12; }
+
+    /* ══════════════════════════════
+       FOOTER
+    ══════════════════════════════ */
+    footer {
+      background-color: #0b0e18;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 52px 100px 0;
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 48px;
+      gap: 40px;
+    }
+    .footer-brand { max-width: 300px; }
+    .footer-brand .logo-text {
+      font-size: 16px; font-weight: 700;
+      color: #3b82f6; letter-spacing: 0.04em;
+      margin-bottom: 16px;
+    }
+    .footer-brand p { font-size: 13px; color: #4b5563; line-height: 1.7; }
+    .footer-links { display: flex; gap: 80px; }
+    .link-col h4 { font-size: 14px; font-weight: 600; color: #ffffff; margin-bottom: 18px; }
+    .link-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .link-col ul li a { font-size: 13px; color: #6b7280; text-decoration: none; transition: color .2s; }
+    .link-col ul li a:hover { color: #ffffff; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding: 20px 0; text-align: center; }
+    .footer-bottom p { font-size: 13px; color: #4b5563; }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">✦</div>
+      <span>KARMONA AI</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Marketplace</a></li>
+      <li><a href="#" class="active">Pricing</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <button class="btn-get-started">Get Started</button>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <h1>
+      <span class="white">Simple, transparent </span><span class="blue">pricing</span>
+    </h1>
+    <p>Start automating today. Upgrade as your needs grow.</p>
+
+    <!-- Toggle -->
+    <div class="toggle-row">
+      <span class="toggle-label">Monthly</span>
+      <label class="toggle-wrap">
+        <input type="checkbox" checked />
+        <div class="toggle-track"></div>
+        <div class="toggle-thumb"></div>
+      </label>
+      <span class="toggle-label">Annually &nbsp;<span class="save-badge">(Save 20%)</span></span>
+    </div>
+  </section>
+
+  <!-- ── PRICING CARDS ── -->
+  <div class="cards-wrapper">
+
+    <!-- Basic -->
+    <div class="pricing-card">
+      <div class="plan-name">Basic</div>
+      <div class="plan-desc">Perfect for small teams getting started with AI.</div>
+      <div class="plan-price">
+        <span class="amount">$199</span><span class="per">/mo</span>
+      </div>
+      <ul class="feature-list">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="#3b82f6" stroke-width="1.6"/>
+            <path d="M8 12l3 3 5-5" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          1 AI Agent
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="#3b82f6" stroke-width="1.6"/>
+            <path d="M8 12l3 3 5-5" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          5,000 interactions/mo
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="#3b82f6" stroke-width="1.6"/>
+            <path d="M8 12l3 3 5-5" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Email support
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="#3b82f6" stroke-width="1.6"/>
+            <path d="M8 12l3 3 5-5" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Basic analytics
+        </li>
+      </ul>
+      <button class="btn-plan btn-outline-white">Get Started</button>
+    </div>
+
+    <!-- Pro (Most Popular) -->
+    <div class="pricing-card pro">
+      <div class="most-popular">MOST POPULAR</div>
+      <div class="plan-name">Pro</div>
+      <div class="plan-desc">For growing businesses needing multiple automations.</div>
+      <div class="plan-price">
+        <span class="amount">$599</span><span class="per">/mo</span>
+      </div>
+      <ul class="feature-list">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="#3b82f6" stroke-width="1.6"/>
+            <path d="M8 12l3 3 5-5" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          3 AI Agents
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="#3b82f6" stroke-width="1.6"/>
+            <path d="M8 12l3 3 5-5" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          25,000 interactions/mo
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="#3b82f6" stroke-width="1.6"/>
+            <path d="M8 12l3 3 5-5" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Priority support
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="#3b82f6" stroke-width="1.6"/>
+            <path d="M8 12l3 3 5-5" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Advanced analytics
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="#3b82f6" stroke-width="1.6"/>
+            <path d="M8 12l3 3 5-5" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          API access
+        </li>
+      </ul>
+      <button class="btn-plan btn-gradient">Get Started</button>
+    </div>
+
+    <!-- Enterprise -->
+    <div class="pricing-card">
+      <div class="plan-name">Enterprise</div>
+      <div class="plan-desc">Custom deployment for large scale operations.</div>
+      <div class="plan-price">
+        <span class="custom-label">Custom</span>
+      </div>
+      <ul class="feature-list">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="#3b82f6" stroke-width="1.6"/>
+            <path d="M8 12l3 3 5-5" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Unlimited agents
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="#3b82f6" stroke-width="1.6"/>
+            <path d="M8 12l3 3 5-5" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Unlimited interactions
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="#3b82f6" stroke-width="1.6"/>
+            <path d="M8 12l3 3 5-5" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Dedicated account manager
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="#3b82f6" stroke-width="1.6"/>
+            <path d="M8 12l3 3 5-5" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Custom integrations
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="#3b82f6" stroke-width="1.6"/>
+            <path d="M8 12l3 3 5-5" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          White-labeling
+        </li>
+      </ul>
+      <button class="btn-plan btn-outline-solid">Contact Sales</button>
+    </div>
+
+  </div>
+
+  <!-- ── SPACER ── -->
+  <div class="spacer"></div>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo-text">KARMONA AI</div>
+        <p>The premier AI Agent Marketplace. Automate your business processes with intelligent, domain-specific AI workers.</p>
+      </div>
+      <div class="footer-links">
+        <div class="link-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="#">Agents</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">About Us</a></li>
+          </ul>
+        </div>
+        <div class="link-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Karmona AI. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Toggle monthly/annually
+    const toggle = document.querySelector('.toggle-wrap input');
+    const amounts = { basic: [199, 159], pro: [599, 479] };
+    toggle.addEventListener('change', () => {
+      const cards = document.querySelectorAll('.pricing-card');
+      const isAnnual = toggle.checked;
+      cards[0].querySelector('.amount').textContent = '$' + (isAnnual ? amounts.basic[1] : amounts.basic[0]);
+      cards[1].querySelector('.amount').textContent = '$' + (isAnnual ? amounts.pro[1] : amounts.pro[0]);
+    });
+  </script>
+
+</body>
+</html>

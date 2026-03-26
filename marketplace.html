@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Agent Marketplace – KARMONA AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #060a12;
+      color: #ffffff;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 26px; height: 26px;
+      background: linear-gradient(135deg, #0057ff, #00c6ff);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px;
+      color: #fff;
+    }
+    .nav-logo span {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #9ca3af;
+      text-decoration: none;
+      font-size: 0.93rem;
+      font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-links a.active {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .btn-get-started {
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      color: #fff;
+      border: none;
+      padding: 11px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: opacity .2s;
+    }
+    .btn-get-started:hover { opacity: 0.88; }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center;
+      padding: 64px 24px 48px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 .white { color: #ffffff; }
+    .hero h1 .blue  {
+      background: linear-gradient(90deg, #3b82f6, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: #8b9ab8;
+      line-height: 1.7;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* ── FILTER + SEARCH ROW ── */
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 60px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: transparent;
+      color: #9ca3af;
+      font-family: inherit;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .tab:hover {
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+    }
+    .tab.active {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #0e1623;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px;
+      padding: 10px 20px;
+      min-width: 260px;
+    }
+    .search-box svg {
+      width: 16px; height: 16px;
+      color: #6b7280;
+      flex-shrink: 0;
+    }
+    .search-box input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #9ca3af;
+      font-size: 13px;
+      font-family: inherit;
+      width: 100%;
+    }
+    .search-box input::placeholder { color: #4b5563; }
+
+    /* ── CARDS ── */
+    .cards-grid {
+      display: flex;
+      gap: 22px;
+      padding: 0 60px 80px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .agent-card {
+      background: #0d1526;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 28px 26px 30px;
+      width: 340px;
+      flex-shrink: 0;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 22px;
+    }
+
+    .card-icon-wrap {
+      width: 46px; height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card-icon-wrap svg { width: 22px; height: 22px; }
+
+    .card-badge {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 11px;
+      color: #9ca3af;
+      font-weight: 500;
+    }
+
+    .agent-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .agent-card .desc {
+      font-size: 13px;
+      color: #6b7280;
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+
+    .price { margin-bottom: 22px; }
+    .price .amount { font-size: 30px; font-weight: 800; color: #3b82f6; }
+    .price .per { font-size: 13px; color: #6b7280; font-weight: 400; }
+
+    .card-actions { display: flex; gap: 12px; }
+
+    .btn-demo {
+      flex: 1; padding: 12px 0;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      color: #ffffff; font-size: 14px; font-weight: 600;
+      cursor: pointer; font-family: inherit;
+      transition: background .2s;
+    }
+    .btn-demo:hover { background: rgba(255,255,255,0.06); }
+
+    .btn-hire {
+      flex: 1; padding: 12px 0;
+      background: linear-gradient(135deg, #1d4ed8, #06b6d4);
+      border: none; border-radius: 10px;
+      color: #ffffff; font-size: 14px; font-weight: 600;
+      cursor: pointer; font-family: inherit;
+      transition: opacity .2s;
+    }
+    .btn-hire:hover { opacity: 0.9; }
+
+    /* ── SPACER ── */
+    .spacer {
+      height: 120px;
+      background-color: #060a12;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background-color: #0b0e18;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 52px 100px 0;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 48px;
+      gap: 40px;
+    }
+
+    .footer-brand { max-width: 300px; }
+
+    .footer-brand .logo-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: #3b82f6;
+      letter-spacing: 0.04em;
+      margin-bottom: 16px;
+    }
+
+    .footer-brand p {
+      font-size: 13px;
+      color: #4b5563;
+      line-height: 1.7;
+    }
+
+    .footer-links { display: flex; gap: 80px; }
+
+    .link-col h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    .link-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-col ul li a {
+      font-size: 13px;
+      color: #6b7280;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .link-col ul li a:hover { color: #ffffff; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 20px 0;
+      text-align: center;
+    }
+    .footer-bottom p { font-size: 13px; color: #4b5563; }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">✦</div>
+      <span>KARMONA AI</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#" class="active">Marketplace</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <button class="btn-get-started">Get Started</button>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <h1>
+      <span class="white">Agent </span><span class="blue">Marketplace</span>
+    </h1>
+    <p>Find the perfect AI worker to automate your specific business needs. All agents are ready to deploy.</p>
+  </section>
+
+  <!-- ── FILTER + SEARCH ── -->
+  <div class="filter-row">
+    <div class="filter-tabs">
+      <button class="tab active">All</button>
+      <button class="tab">Sales</button>
+      <button class="tab">Support</button>
+      <button class="tab">Marketing</button>
+      <button class="tab">HR</button>
+      <button class="tab">Operations</button>
+      <button class="tab">Finance</button>
+    </div>
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="text" placeholder="Search agents..." />
+    </div>
+  </div>
+
+  <!-- ── CARDS (Upper – Sales, Support, Marketing) ── -->
+  <div class="cards-grid">
+
+    <!-- Sales AI Agent -->
+    <div class="agent-card">
+      <div class="card-top">
+        <div class="card-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="7" width="20" height="14" rx="3" stroke="#60a5fa" stroke-width="1.8"/>
+            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="2" y1="12" x2="22" y2="12" stroke="#60a5fa" stroke-width="1.8"/>
+          </svg>
+        </div>
+        <span class="card-badge">Sales</span>
+      </div>
+      <h3>Sales AI Agent</h3>
+      <p class="desc">Automates lead generation, personalized follow-ups, and deal closing.</p>
+      <div class="price">
+        <span class="amount">$299</span><span class="per"> /mo</span>
+      </div>
+      <div class="card-actions">
+        <button class="btn-demo">Demo</button>
+        <button class="btn-hire">Hire →</button>
+      </div>
+    </div>
+
+    <!-- Customer Support AI -->
+    <div class="agent-card">
+      <div class="card-top">
+        <div class="card-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="7" width="20" height="14" rx="3" stroke="#60a5fa" stroke-width="1.8"/>
+            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="2" y1="12" x2="22" y2="12" stroke="#60a5fa" stroke-width="1.8"/>
+          </svg>
+        </div>
+        <span class="card-badge">Support</span>
+      </div>
+      <h3>Customer Support AI</h3>
+      <p class="desc">24/7 intelligent customer support, ticket resolution, and FAQ handling.</p>
+      <div class="price">
+        <span class="amount">$199</span><span class="per"> /mo</span>
+      </div>
+      <div class="card-actions">
+        <button class="btn-demo">Demo</button>
+        <button class="btn-hire">Hire →</button>
+      </div>
+    </div>
+
+    <!-- Marketing AI -->
+    <div class="agent-card">
+      <div class="card-top">
+        <div class="card-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="7" width="20" height="14" rx="3" stroke="#60a5fa" stroke-width="1.8"/>
+            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="2" y1="12" x2="22" y2="12" stroke="#60a5fa" stroke-width="1.8"/>
+          </svg>
+        </div>
+        <span class="card-badge">Marketing</span>
+      </div>
+      <h3>Marketing AI</h3>
+      <p class="desc">Content creation, social media scheduling, and campaign management.</p>
+      <div class="price">
+        <span class="amount">$249</span><span class="per"> /mo</span>
+      </div>
+      <div class="card-actions">
+        <button class="btn-demo">Demo</button>
+        <button class="btn-hire">Hire →</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── CARDS (Lower – HR, Operations, Finance) ── -->
+  <div class="cards-grid">
+
+    <!-- HR AI Assistant -->
+    <div class="agent-card">
+      <div class="card-top">
+        <div class="card-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="7" width="20" height="14" rx="3" stroke="#60a5fa" stroke-width="1.8"/>
+            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="2" y1="12" x2="22" y2="12" stroke="#60a5fa" stroke-width="1.8"/>
+          </svg>
+        </div>
+        <span class="card-badge">HR</span>
+      </div>
+      <h3>HR AI Assistant</h3>
+      <p class="desc">Streamlines recruitment, employee onboarding, and internal management.</p>
+      <div class="price">
+        <span class="amount">$179</span><span class="per"> /mo</span>
+      </div>
+      <div class="card-actions">
+        <button class="btn-demo">Demo</button>
+        <button class="btn-hire">Hire →</button>
+      </div>
+    </div>
+
+    <!-- Operations AI -->
+    <div class="agent-card">
+      <div class="card-top">
+        <div class="card-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="7" width="20" height="14" rx="3" stroke="#60a5fa" stroke-width="1.8"/>
+            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="2" y1="12" x2="22" y2="12" stroke="#60a5fa" stroke-width="1.8"/>
+          </svg>
+        </div>
+        <span class="card-badge">Operations</span>
+      </div>
+      <h3>Operations AI</h3>
+      <p class="desc">Workflow automation, data entry, and process optimization.</p>
+      <div class="price">
+        <span class="amount">$229</span><span class="per"> /mo</span>
+      </div>
+      <div class="card-actions">
+        <button class="btn-demo">Demo</button>
+        <button class="btn-hire">Hire →</button>
+      </div>
+    </div>
+
+    <!-- Finance AI -->
+    <div class="agent-card">
+      <div class="card-top">
+        <div class="card-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="7" width="20" height="14" rx="3" stroke="#60a5fa" stroke-width="1.8"/>
+            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="2" y1="12" x2="22" y2="12" stroke="#60a5fa" stroke-width="1.8"/>
+          </svg>
+        </div>
+        <span class="card-badge">Finance</span>
+      </div>
+      <h3>Finance AI</h3>
+      <p class="desc">Automates financial reporting, forecasting, and expense tracking.</p>
+      <div class="price">
+        <span class="amount">$279</span><span class="per"> /mo</span>
+      </div>
+      <div class="card-actions">
+        <button class="btn-demo">Demo</button>
+        <button class="btn-hire">Hire →</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── SPACER ── -->
+  <div class="spacer"></div>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <div class="logo-text">KARMONA AI</div>
+        <p>The premier AI Agent Marketplace. Automate your business processes with intelligent, domain-specific AI workers.</p>
+      </div>
+
+      <div class="footer-links">
+        <div class="link-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="#">Agents</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">About Us</a></li>
+          </ul>
+        </div>
+        <div class="link-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Karmona AI. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Tab filter JS -->
+  <script>
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
